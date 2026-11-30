@@ -155,6 +155,7 @@ interface apiService {
     suspend fun subirArchivoAlumno(
         @Part("id_alumno") idAlumno: RequestBody,
         @Part("id_subtarea") idSubtarea: RequestBody,
+        @Part("id_tarea") idTarea: RequestBody,
         @Part archivo: MultipartBody.Part
     ): dataSubirArchivoResponse
 

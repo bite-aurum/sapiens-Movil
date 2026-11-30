@@ -173,7 +173,7 @@ class detalleTareaAlumno : AppCompatActivity() {
     fun mostrarSubtareas(subtareas: List<dataSubtareaAlumno>) {
         adapterSubtareas.actualizarLista(subtareas)
 
-        val nombres = mutableListOf("Seleccione una subtarea")
+        val nombres = mutableListOf("Tarea completa (archivo general)")
         for (subtarea in subtareas) {
             nombres.add(subtarea.titulo)
         }

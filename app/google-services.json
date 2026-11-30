@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "183920678098",
+    "project_id": "sapiens-e2c26",
+    "storage_bucket": "sapiens-e2c26.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:183920678098:android:6f166259f8c496d1a8c90b",
+        "android_client_info": {
+          "package_name": "com.example.sapiens"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAAW8neODwuQdfBp4WfSzEmJcegPYZPrTs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

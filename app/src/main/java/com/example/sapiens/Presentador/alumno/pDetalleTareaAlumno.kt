@@ -27,20 +27,16 @@ class pDetalleTareaAlumno(val vista: detalleTareaAlumno) {
     }
 
     fun subirArchivo(idTarea: Int, idAlumno: Int, posicion: Int, archivo: File?, tipoMime: String) {
-        if (posicion <= 0) {
-            vista.mostrarError("Selecciona una subtarea")
-            return
-        }
         if (archivo == null) {
             vista.mostrarError("Selecciona un archivo")
             return
         }
 
-        val subtarea = listaSubtareas[posicion - 1]
+        val idSubtarea = if (posicion > 0) listaSubtareas[posicion - 1].idSubtarea else 0
 
         CoroutineScope(Dispatchers.Main).launch {
             try {
-                val respuesta = modelo.subirArchivo(idAlumno, subtarea.idSubtarea, archivo, tipoMime)
+                val respuesta = modelo.subirArchivo(idAlumno, idSubtarea, idTarea, archivo, tipoMime)
                 vista.mostrarError(respuesta.mensaje)
                 iniciar(idTarea, idAlumno)
             } catch (e: Exception) {

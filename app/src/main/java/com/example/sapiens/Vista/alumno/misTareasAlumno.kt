@@ -54,7 +54,7 @@ class misTareasAlumno : AppCompatActivity() {
 
         recyclerTareas = findViewById(R.id.rvTareasAlumno)
         recyclerTareas.layoutManager = LinearLayoutManager(this)
-        adapterTareas = TareasAlumnoAdaptador(emptyList())
+        adapterTareas = TareasAlumnoAdaptador(emptyList(), idAlumno)
         recyclerTareas.adapter = adapterTareas
 
         presentador = pTareasAlumno(this)
