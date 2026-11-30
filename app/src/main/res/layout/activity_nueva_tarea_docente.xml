@@ -250,7 +250,7 @@
                         android:layout_height="46dp"
                         android:layout_marginTop="10dp"
                         android:background="@drawable/bg_input_sapiens"
-                        android:hint="Título de la subtarea"
+                        android:hint="Título de la subtarea (opcional)"
                         android:inputType="textCapSentences"
                         android:paddingHorizontal="14dp"
                         android:textColor="@color/black"

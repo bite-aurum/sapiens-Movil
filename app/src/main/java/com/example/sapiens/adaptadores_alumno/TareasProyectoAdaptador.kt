@@ -3,15 +3,18 @@ package com.example.sapiens.adaptadores_alumno
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
 import com.example.sapiens.Modelo.alumno.dataTareaProyecto
+import android.content.Intent
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
 import com.example.sapiens.R
+import com.example.sapiens.Vista.alumno.detalleTareaAlumno
 import android.content.res.ColorStateList
 
 class TareasProyectoAdaptador (
-    private var listaTareas: List<dataTareaProyecto>
+    private var listaTareas: List<dataTareaProyecto>,
+    private val idAlumno: Int
 ): RecyclerView.Adapter<TareasProyectoAdaptador.TareaViewHolder>(){
 
     class TareaViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
@@ -27,6 +30,13 @@ class TareasProyectoAdaptador (
 
     override fun onBindViewHolder(holder: TareaViewHolder, position: Int) {
         val tarea = listaTareas[position]
+
+        holder.itemView.setOnClickListener {
+            val intent = Intent(holder.itemView.context, detalleTareaAlumno::class.java)
+            intent.putExtra("id_alumno", idAlumno)
+            intent.putExtra("id_tarea", tarea.idTarea)
+            holder.itemView.context.startActivity(intent)
+        }
 
         holder.tvTitulo.text = tarea.titulo
         holder.tvEstado.text = tarea.estado

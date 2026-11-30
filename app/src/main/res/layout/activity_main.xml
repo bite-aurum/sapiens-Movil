@@ -72,7 +72,7 @@
                 android:layout_height="50dp"
                 android:layout_marginTop="6dp"
                 android:background="@drawable/bg_input_sapiens"
-                android:hint="usuario@institucion.edu"
+                android:hint="correo@gmail.com"
                 android:inputType="textEmailAddress"
                 android:paddingHorizontal="16dp"
                 android:textColor="@color/texto"

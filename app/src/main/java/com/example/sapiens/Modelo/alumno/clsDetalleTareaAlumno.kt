@@ -16,16 +16,18 @@ class clsDetalleTareaAlumno {
     suspend fun subirArchivo(
         idAlumno: Int,
         idSubtarea: Int,
+        idTarea: Int,
         archivo: File,
         tipoMime: String = "application/octet-stream"
     ): dataSubirArchivoResponse {
         val texto = "text/plain".toMediaType()
         val idAlumnoParte = idAlumno.toString().toRequestBody(texto)
         val idSubtareaParte = idSubtarea.toString().toRequestBody(texto)
+        val idTareaParte = idTarea.toString().toRequestBody(texto)
 
         val cuerpoArchivo = archivo.asRequestBody(tipoMime.toMediaType())
         val archivoParte = MultipartBody.Part.createFormData("archivo", archivo.name, cuerpoArchivo)
 
-        return RetrofitCliente.apiService.subirArchivoAlumno(idAlumnoParte, idSubtareaParte, archivoParte)
+        return RetrofitCliente.apiService.subirArchivoAlumno(idAlumnoParte, idSubtareaParte, idTareaParte, archivoParte)
     }
 }
