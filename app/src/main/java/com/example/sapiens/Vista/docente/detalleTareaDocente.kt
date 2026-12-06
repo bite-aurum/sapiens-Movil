@@ -163,7 +163,11 @@ class detalleTareaDocente : AppCompatActivity() {
 
     fun abrirArchivo(url: String) {
         val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
-        startActivity(intent)
+        try {
+            startActivity(intent)
+        } catch (e: Exception) {
+            Toast.makeText(this, "No hay una app para abrir este archivo", Toast.LENGTH_LONG).show()
+        }
     }
 
     fun descargarArchivo(url: String, nombre: String) {
